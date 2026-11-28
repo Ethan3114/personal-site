@@ -31,7 +31,7 @@ npm test
 ## 目录
 
 - `desktop/src/`：React、TypeScript 源码与页面样式。
-- `desktop/src/data.ts`：公开个人资料、六个项目、随笔和技能内容。
+- `desktop/src/data.ts`：公开个人资料、项目、文章、随笔和技能内容。
 - `desktop/src/store.ts`：应用窗口状态、焦点与搜索状态。
 - `desktop/public/assets/`：自有插画、公开头像、本地字体、个人资料 PDF 和开源宠物素材。
 - `dist/`：可直接部署的生产构建。

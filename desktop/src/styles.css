@@ -31,3 +31,10 @@
 }
 @media(max-width:360px){.dock-container{gap:7px;padding:8px 8px 5px}.dock-button{width:37px;height:37px}.app-icon{border-radius:10px}.app-icon svg{width:21px;height:21px}.desktop-folders{left:8px;right:8px}.desktop-folder>span{font-size:8px}.sidebar-item{padding:9px 7px;font-size:9px}.sidebar-item svg{width:10px}.project-search input{width:65px}.contact-bottom{flex-direction:column;gap:17px}.welcome-kicker{font-size:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+
+.project-cover,.note-cover{display:block;width:100%;height:auto;border-radius:8px}
+.project-cover{margin:22px 0 18px}
+.note-cover{margin:0 0 18px}
+.note-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.repository-link{width:fit-content;margin-top:25px}
+.publication h4 .quiet-link{font-size:inherit;color:inherit}

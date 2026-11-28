@@ -54,7 +54,7 @@ assert.match(dockTransform, /1\.25/);
 await record('dock-hover');
 
 await openApp('finder');
-assert.equal(await page.locator('.project-file').count(), 6);
+assert.equal(await page.locator('.project-file').count(), 10);
 await page.locator('.finder-sidebar').getByRole('button', { name: /工具与 Skills/ }).click();
 assert.equal(await page.locator('.project-file').count(), 2);
 await page.getByRole('textbox', { name: '搜索作品' }).fill('SQLite');
@@ -67,7 +67,7 @@ assert.equal(await page.locator('.empty-search').isVisible(), true);
 await page.keyboard.press('Meta+k');
 await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === '搜索作品');
 await page.getByRole('textbox', { name: '搜索作品' }).fill('');
-assert.equal(await page.locator('.project-file').count(), 6);
+assert.equal(await page.locator('.project-file').count(), 10);
 const before = await page.locator('#finder').boundingBox();
 await page.mouse.move(before.x + 320, before.y + 22);
 await page.mouse.down();
@@ -80,9 +80,10 @@ await openApp('notes');
 const finderZ = await page.locator('#finder').evaluate((element) => Number(getComputedStyle(element).zIndex));
 const notesZ = await page.locator('#notes').evaluate((element) => Number(getComputedStyle(element).zIndex));
 assert(notesZ > finderZ);
-assert.equal(await page.locator('.note-row').count(), 3);
+assert.equal(await page.locator('.note-row').count(), 7);
 await page.locator('.note-row').first().click();
-assert.equal(await page.locator('.note-article h3').textContent(), '为好奇心留一扇门');
+assert.equal(await page.locator('.note-article h3').textContent(), '旧平台长不出新生态，漫剧正在等它的滴滴时刻');
+assert.equal(await page.getByRole('link', { name: '阅读原文' }).getAttribute('href'), 'https://www.woshipm.com/ai/6498581.html');
 await page.getByRole('button', { name: '全部随笔' }).click();
 await page.getByRole('button', { name: '复制公众号名称' }).click();
 assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '江上算峰');
@@ -157,13 +158,13 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await page.locator(`#${id}`).waitFor({ state: 'detached' });
   }
   await page.locator('.desktop-folder').first().click();
-  assert.equal(await page.locator('.project-file').count(), 2);
+  assert.equal(await page.locator('.project-file').count(), 4);
   await closeApp('finder');
   console.log(`通过：${width}px 桌面布局、六个应用、分类入口与键盘关闭`);
 }
 await mkdir('.artifacts/desktop-qa', { recursive: true });
 const source = JSON.parse(await readFile('docs/reference-interactions.json', 'utf8'));
-await writeFile('.artifacts/desktop-qa/compare-report.json', JSON.stringify({ baseURL, sourceReference: 'https://bysagar.vercel.app/', sourceMotion: source, states, resources, errors, intentionalAdaptations: ['Ethan 真实个人资料与6个公开项目', '自有水彩背景与自制应用图标', '相册使用1幅自有插画', '个人资料PDF来自Ethan公开介绍', '桌面文字使用与浅色背景搭配的深色', '第六个Dock入口为个人资料'], pixelComparison: '未执行截图与像素比对' }, null, 2));
+await writeFile('.artifacts/desktop-qa/compare-report.json', JSON.stringify({ baseURL, sourceReference: 'https://bysagar.vercel.app/', sourceMotion: source, states, resources, errors, intentionalAdaptations: ['Ethan 真实个人资料与10个公开项目', '自有水彩背景与自制应用图标', '相册使用1幅自有插画', '个人资料PDF来自Ethan公开介绍', '桌面文字使用与浅色背景搭配的深色', '第六个Dock入口为个人资料'], pixelComparison: '未执行截图与像素比对' }, null, 2));
 assert.deepEqual(errors, []);
 await browser.close();
 console.log('真实浏览器功能检查全部通过');
